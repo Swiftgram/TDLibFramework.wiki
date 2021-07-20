@@ -1,1 +1,70 @@
-Welcome to the TDLibFramework wiki!
+TDLibFramework is distributed only via SPM. You will need some additional setup to include this framework to your Flutter Swift plugin.
+
+1. Edit your swiftplugin `.podspec`
+```patch
+ A new flutter plugin project.
+   # Flutter.framework does not contain a i386 slice.
++   # TDLibFramework does not support arm64 yet https://github.com/Swiftgram/TDLibFramework#m1-support
+-   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
++   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64,i386' }
+    s.swift_version = '5.0'
++   s.libraries = 'z.1', 'c++.1' # Required by https://github.com/Swiftgram/TDLibFramework
+ end
+```
+
+2. Patch `Podfile` to support SPM
+```ruby
+SPM_DEPS = [
+  {
+    targets: ["YOUR_SWIFT_PLUGIN_NAME"], 
+    spec: {
+      url: "https://github.com/Swiftgram/TDLibFramework",
+      requirement: {
+        kind: "upToNextMajorVersion",
+        minimumVersion: "1.7.5-1f9c6c7" # Grab latest version from https://github.com/Swiftgram/TDLibFramework/releases
+      },
+      product_name: "TDLibFramework"
+    }
+  }
+]
+
+# Patching support for SPM deps https://github.com/CocoaPods/CocoaPods/issues/10049#issuecomment-819480131
+def add_spm_to_target(project, target_name, url, requirement, product_name)
+  project.targets.each do |target|
+    if target.name == target_name
+      pkg = project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
+      pkg.repositoryURL = url
+      pkg.requirement = requirement
+      ref = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
+      ref.package = pkg
+      ref.product_name = product_name
+      target.package_product_dependencies << ref
+      project.root_object.package_references << pkg
+    end
+  end
+
+  project.save
+end
+```
+
+3. Append `post_isntall` script with SPM Installer
+```ruby
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_ios_build_settings(target)
+  end
+
+  # Add SPM deps
+  SPM_DEPS.each do |spm_dep|
+    spm_dep[:targets].each do |target|
+      add_spm_to_target(
+        installer.pods_project,
+        target,
+        spm_dep[:spec][:url],
+        spm_dep[:spec][:requirement],
+        spm_dep[:spec][:product_name]
+      )
+    end
+  end
+end
+```
