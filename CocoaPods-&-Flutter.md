@@ -1,6 +1,6 @@
-TDLibFramework is distributed only via SPM. You will need some additional setup to include this framework to your Flutter Swift plugin.
+TDLibFramework is distributed only via SPM. You will need some additional setup to include this framework to your Flutter Swift plugin or CocoaPods project.
 
-1. Edit your swiftplugin `.podspec`
+1. [Flutter] Edit your swiftplugin `.podspec`
 ```patch
  A new flutter plugin project.
    # Flutter.framework does not contain a i386 slice.
@@ -47,7 +47,7 @@ def add_spm_to_target(project, target_name, url, requirement, product_name)
 end
 ```
 
-3. Append `post_isntall` script with SPM Installer
+3. Append `post_install` script with SPM deps install
 ```ruby
 post_install do |installer|
   installer.pods_project.targets.each do |target|
