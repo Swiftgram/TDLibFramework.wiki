@@ -4,9 +4,7 @@ TDLibFramework is distributed only via SPM. You will need some additional setup 
 ```patch
  A new flutter plugin project.
    # Flutter.framework does not contain a i386 slice.
-+   # TDLibFramework does not support arm64 yet https://github.com/Swiftgram/TDLibFramework#m1-support
--   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
-+   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64,i386' }
+    s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
     s.swift_version = '5.0'
 +   s.libraries = 'z.1', 'c++.1' # Required by https://github.com/Swiftgram/TDLibFramework
  end
@@ -21,7 +19,7 @@ SPM_DEPS = [
       url: "https://github.com/Swiftgram/TDLibFramework",
       requirement: {
         kind: "upToNextMajorVersion",
-        minimumVersion: "1.7.5-1f9c6c7" # Grab latest version from https://github.com/Swiftgram/TDLibFramework/releases
+        minimumVersion: "1.7.7-7135caa" # Grab latest version from https://github.com/Swiftgram/TDLibFramework/releases
       },
       product_name: "TDLibFramework"
     }
