@@ -19,7 +19,7 @@ SPM_DEPS = [
       url: "https://github.com/Swiftgram/TDLibFramework",
       requirement: {
         kind: "upToNextMajorVersion",
-        minimumVersion: "1.7.7-7135caa" # Grab latest version from https://github.com/Swiftgram/TDLibFramework/releases
+        minimumVersion: "1.7.9-911c5fc3" # Grab latest version from https://github.com/Swiftgram/TDLibFramework/releases
       },
       product_name: "TDLibFramework"
     }
