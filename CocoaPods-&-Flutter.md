@@ -10,7 +10,7 @@ TDLibFramework is distributed only via SPM. You will need some additional setup 
  end
 ```
 
-2. Patch `Podfile` to support SPM
+2. Patch `Podfile` to support SPM and change `YOUR_SWIFT_PLUGIN_NAME`
 ```ruby
 SPM_DEPS = [
   {
