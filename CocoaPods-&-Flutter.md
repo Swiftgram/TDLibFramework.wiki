@@ -48,9 +48,11 @@ end
 3. Append `post_install` script with SPM deps install
 ```ruby
 post_install do |installer|
+  ### Flutter only
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
   end
+  ###
 
   # Add SPM deps
   SPM_DEPS.each do |spm_dep|
