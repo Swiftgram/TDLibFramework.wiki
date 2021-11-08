@@ -10,10 +10,7 @@ TDLibFramework is distributed only via SPM. You will need some additional setup 
  end
 ```
 
-2. Patch `Podfile` to support SPM and change `TARGET` with:
-- **Flutter:** Your Swift Plugin name
-- **ReactNative:** Main app Target defined on Podfile top with `Pods-` prefix. Example: For `target 'AwesomeProjectWithTDLib' do` your variable will be `Pods-AwesomeProjectWithTDLib`
-- **CocoaPods:** Your desired target, probably an app
+2. Patch `Podfile` to support SPM and change `TARGET` with Your Swift Plugin name
 ```ruby
 SPM_DEPS = [
   {
