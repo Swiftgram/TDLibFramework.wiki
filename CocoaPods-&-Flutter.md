@@ -55,6 +55,7 @@ post_install do |installer|
   ###
 
   # Add SPM deps
+  puts "Including SPM dependencies"
   SPM_DEPS.each do |spm_dep|
     spm_dep[:targets].each do |target|
       add_spm_to_target(
