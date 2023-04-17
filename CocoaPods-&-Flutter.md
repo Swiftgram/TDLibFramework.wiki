@@ -1,3 +1,5 @@
+# Moved to https://github.com/Swiftgram/TDLibFramework/blob/main/docs/COCOAPODS-and-FLUTTER.md
+
 TDLibFramework is distributed only via SPM. You will need some additional setup to include this framework to your Flutter Swift plugin or CocoaPods project.
 
 1. Patch `Podfile` to support SPM and change `TARGET` with Your Swift Plugin name
